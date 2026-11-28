@@ -1,13 +1,13 @@
-# All-in-One Online Utility Suite
+# AtomTools | ATAF
 
-A lightweight, browser-based web application featuring **110+ free online tools** organized across **14 categories**—from math calculators and developer utilities to productivity timers and mini-games.
+**Tools for everything.** A fast, lightweight collection of **110+ free online tools** across **14 categories**—designed to work offline with zero accounts, logins, or servers required.
 
 ## Features
-- **110+ Built-in Tools**: Instant access to utilities across Math, Text, Writing, Converters, Time, Generators, Color, Developer, Web, School, Finance, Images, Everyday, and Fun.
-- **Real-Time Search & Filtering**: Quickly locate tools by name or filter by category.
-- **Favorites & Recent History**: Star frequently used tools (`★`) and automatically track your last 12 opened utilities via `localStorage`.
-- **Dark & Light Mode**: Persistent theme toggle (`🌙` / `☀️`) saved locally in the browser.
-- **Dynamic Workspace**: Single-page interface that swaps seamlessly between the tool catalog and an interactive workspace.
+- **110+ Built-in Utilities**: Instant tools across Math, Text, Writing, Converters, Time, Generators, Color, Developer, Web, School, Finance, Images, Everyday, and Fun.
+- **No-Account Data Backup (`💾 Save` / `📂 Load`)**: Export your starred favorites, recent history, shopping lists, and habit trackers to a local `.json` file and restore them on any device.
+- **Offline & Installable (PWA)**: Powered by a Service Worker (`sw.js`) and Web App Manifest (`manifest.json`) so the entire suite can be installed to your device and used without an internet connection.
+- **Real-Time Search & Filtering**: Filter tools instantly by keyword, category, Favorites (`⭐`), or Recently Used (`🕘`).
+- **Dark & Light Theme**: Built-in theme switcher (`🌙` / `☀️`) saved automatically in your browser.
 
 ## Tool Categories
 
@@ -28,20 +28,26 @@ A lightweight, browser-based web application featuring **110+ free online tools*
 | **Everyday (4)** | File Size Converter, BMI Calculator, Shopping List, Habit Tracker |
 | **Writing (3)** | Lorem Ipsum Generator, Markdown Previewer, Sentence Formatter |
 
+## Project Structure
+```text
+atomtools-ataf/
+├── index.html      # Main UI layout, header controls, catalog grid, and tool workspace
+├── style.css       # Responsive styling and dark/light mode themes
+├── script.js       # Tool catalog, workspace engine, localStorage state, and JSON backup/restore
+├── manifest.json   # Progressive Web App (PWA) metadata and app icon
+├── sw.js           # Service Worker for offline caching
+└── README.md       # Project documentation
+```
+
 ## Technologies Used
-- **HTML5**: Semantic layout for the catalog grid and dynamic tool workspace.
-- **CSS3**: Responsive grid styling and CSS class toggling for Dark/Light themes.
-- **Vanilla JavaScript (ES6+)**: Dynamic DOM rendering, state management, and `localStorage` persistence (`atFav`, `atRecent`, `atTheme`) with zero external dependencies.
+- **HTML5**: Semantic structure with inline SVG favicon and PWA manifest linking.
+- **CSS3**: Responsive grid layout and CSS class-based theming.
+- **Vanilla JavaScript (ES6+)**: Zero-dependency DOM rendering, `localStorage` state persistence, FileReader/Blob JSON backups, and Service Worker caching.
 
-## File Structure
-- `index.html` — Main application container (`#catalog`, `#workspace`, search bar, and category filters)
-- `style.css` — Layout styles and `.dark` mode theme definitions
-- `script.js` — Tool definitions, UI helper builders (`field`, `area`, `select`, `act`), search/filter logic, and tool execution handlers
+## How to Run & Install
+1. **Online / Local Browser**: Open `index.html` in any modern web browser or run via Code.org Web Lab.
+2. **Install as an App**: When hosted over HTTPS (such as GitHub Pages, Netlify, or Vercel), click the **Install** icon in your browser's address bar to run AtomTools offline as a standalone desktop or mobile app.
+3. **Transfer Data**: Click **💾 Save** in the top-right header to download `utility-suite-backup.json`, and **📂 Load** on another browser or device to restore your data.
 
-## How to Run
-1. Open the project in **Code.org Web Lab** (or open `index.html` directly in any modern web browser).
-2. Browse by category or type into the search bar to find a tool.
-3. Click any tool card to launch its workspace, enter your inputs, and run the action.
-
-## License
-Built for educational and personal utility use on [Code.org](https://code.org).
+## Credits
+**ATAF · AtomTools** — Free tools for everyone.
